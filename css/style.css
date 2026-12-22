@@ -744,3 +744,75 @@ a[data-placeholder="true"]::after {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Katalog (js/katalog.js) */
+.katalog-status {
+  margin: 32px 0 0;
+  color: var(--muted);
+}
+
+.katalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.katalog-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.035), transparent),
+    var(--surface);
+}
+
+.katalog-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  object-fit: contain;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.katalog-card h3 {
+  margin: 4px 0 0;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.katalog-facts {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.katalog-price {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.katalog-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.katalog-links .btn {
+  flex: 1 1 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+.katalog-link {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-decoration: underline;
+}

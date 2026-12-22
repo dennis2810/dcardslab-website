@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
     <script src="js/tracking.js" defer></script>
+    <script src="js/katalog.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -36,6 +37,7 @@
       <nav class="nav" aria-label="Hauptnavigation">
         <a href="#home">Home</a>
         <a href="#cards">Cards</a>
+        <a href="#katalog">Katalog</a>
         <a href="#shop">Shop</a>
         <a href="#about">Über DCardsLab</a>
         <a class="mobile-only" data-link="ebay" href="#">eBay</a>
@@ -99,6 +101,21 @@
           </article>
           <article class="category-card"><span>🎴</span><h3>Non-Sport</h3></article>
         </div>
+      </section>
+
+      <section class="section" id="katalog" aria-labelledby="katalog-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Katalog</p>
+            <h2 id="katalog-title">Aktuelle Cards</h2>
+          </div>
+          <p>
+            Eine Auswahl aus dem Bestand. Kaufen kannst du über eBay oder die verlinkten Kanäle;
+            bei Fragen oder Interesse schreib uns per Anfrage.
+          </p>
+        </div>
+        <p class="katalog-status" id="katalog-status" role="status">Lädt …</p>
+        <div class="katalog-grid" id="katalog-grid"></div>
       </section>
 
       <section class="section lab-section" aria-labelledby="lab-title">

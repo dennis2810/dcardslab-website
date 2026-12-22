@@ -35,6 +35,9 @@
     if (typeof item.price === "number") {
       card.appendChild(el("p", "katalog-price", item.price.toLocaleString("de-DE", { style: "currency", currency: "EUR" })));
     }
+    if (typeof item.quantity === "number" && item.quantity > 1) {
+      card.appendChild(el("p", "katalog-lot", item.quantity + " Exemplare verfügbar"));
+    }
     if (item.lot) {
       var lotText = "Teil eines Lots" + (item.lot.size ? " (" + item.lot.size + " Karten)" : "");
       if (typeof item.lot.price === "number") {

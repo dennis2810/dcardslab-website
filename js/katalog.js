@@ -35,9 +35,16 @@
     if (typeof item.price === "number") {
       card.appendChild(el("p", "katalog-price", item.price.toLocaleString("de-DE", { style: "currency", currency: "EUR" })));
     }
+    if (item.lot) {
+      var lotText = "Teil eines Lots" + (item.lot.size ? " (" + item.lot.size + " Karten)" : "");
+      if (typeof item.lot.price === "number") {
+        lotText += " · Lot-Preis " + item.lot.price.toLocaleString("de-DE", { style: "currency", currency: "EUR" });
+      }
+      card.appendChild(el("p", "katalog-lot", lotText));
+    }
     var links = el("div", "katalog-links");
     var ebay = httpsUrl(item.ebay_url);
-    if (ebay) links.appendChild(link("Auf eBay ansehen", ebay, "btn btn-primary"));
+    if (ebay) links.appendChild(link(item.lot ? "Lot auf eBay ansehen" : "Auf eBay ansehen", ebay, "btn btn-primary"));
     Object.keys(item.links || {}).forEach(function (key) {
       var url = httpsUrl(item.links[key]);
       if (url) links.appendChild(link(CHANNELS[key] || key, url));
@@ -50,6 +57,31 @@
     return card;
   }
 
+  var PAGE = 12; // erst 12 Karten, der Rest per "Mehr anzeigen" - spart langes Scrollen
+  var all = [];
+  var shown = PAGE;
+  var tools = document.getElementById("katalog-tools");
+  var search = document.getElementById("katalog-search");
+  var more = document.getElementById("katalog-more");
+
+  function haystack(item) {
+    return [item.title].concat(item.facts || []).join(" ").toLowerCase();
+  }
+  function render() {
+    var q = search ? search.value.trim().toLowerCase() : "";
+    var list = q ? all.filter(function (item) { return haystack(item).indexOf(q) !== -1; }) : all;
+    grid.textContent = "";
+    list.slice(0, shown).forEach(function (item) { grid.appendChild(renderCard(item)); });
+    status.hidden = list.length > 0;
+    if (!list.length) status.textContent = "Keine Karte passt zur Suche.";
+    if (more) {
+      more.hidden = list.length <= shown;
+      more.textContent = "Mehr anzeigen (" + (list.length - shown) + " weitere)";
+    }
+  }
+  if (more) more.addEventListener("click", function () { shown += PAGE; render(); });
+  if (search) search.addEventListener("input", function () { shown = PAGE; render(); });
+
   fetch(API_URL).then(function (res) {
     if (!res.ok) throw new Error("HTTP " + res.status);
     return res.json();
@@ -59,8 +91,10 @@
       status.textContent = "Aktuell sind keine Karten im Katalog – schau gern bei eBay vorbei.";
       return;
     }
-    status.hidden = true;
-    items.forEach(function (item) { grid.appendChild(renderCard(item)); });
+    all = items;
+    // Suchfeld erst ab einer Menge, bei der Scrollen laestig wird.
+    if (tools && items.length > PAGE) tools.hidden = false;
+    render();
   }).catch(function () {
     status.textContent = "Der Katalog ist gerade nicht erreichbar. Bitte versuche es später noch einmal oder schau bei eBay vorbei.";
   });

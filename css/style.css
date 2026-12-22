@@ -816,3 +816,29 @@ a[data-placeholder="true"]::after {
   font-size: 0.85rem;
   text-decoration: underline;
 }
+
+.katalog-tools {
+  margin-top: 28px;
+}
+
+.katalog-tools input {
+  width: 100%;
+  max-width: 360px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.katalog-lot {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.katalog-more {
+  margin: 28px 0 0;
+  text-align: center;
+}

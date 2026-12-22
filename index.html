@@ -16,6 +16,8 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dcardslab.de">
     <title>DCardsLab - Sports Cards & Collectibles</title>
+    <link rel="icon" type="image/png" href="assets/dcardslab-logo.png">
+    <link rel="apple-touch-icon" href="assets/dcardslab-logo.png">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
     <script src="js/tracking.js" defer></script>
@@ -114,8 +116,12 @@
             bei Fragen oder Interesse schreib uns per Anfrage.
           </p>
         </div>
+        <div class="katalog-tools" id="katalog-tools" hidden>
+          <input type="search" id="katalog-search" placeholder="Karten suchen (Spieler, Team, Set)" aria-label="Katalog durchsuchen">
+        </div>
         <p class="katalog-status" id="katalog-status" role="status">Lädt …</p>
         <div class="katalog-grid" id="katalog-grid"></div>
+        <p class="katalog-more"><button type="button" class="btn btn-secondary" id="katalog-more" hidden>Mehr anzeigen</button></p>
       </section>
 
       <section class="section lab-section" aria-labelledby="lab-title">

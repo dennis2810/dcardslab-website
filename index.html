@@ -18,10 +18,10 @@
     <title>DCardsLab - Sports Cards & Collectibles</title>
     <link rel="icon" type="image/png" href="assets/dcardslab-logo.png">
     <link rel="apple-touch-icon" href="assets/dcardslab-logo.png">
-    <link rel="stylesheet" href="css/style.css?v=3">
+    <link rel="stylesheet" href="css/style.css?v=4">
     <script src="js/main.js" defer></script>
     <script src="js/tracking.js" defer></script>
-    <script src="js/katalog.js?v=3" defer></script>
+    <script src="js/katalog.js?v=4" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -118,7 +118,29 @@
         </div>
         <div class="katalog-tools" id="katalog-tools" hidden>
           <input type="search" id="katalog-search" placeholder="Karten suchen (Spieler, Team, Set)" aria-label="Katalog durchsuchen">
+          <select id="katalog-category" aria-label="Kategorie"><option value="">Alle Kategorien</option></select>
+          <select id="katalog-sort" aria-label="Sortierung">
+            <option value="new">Neueste zuerst</option>
+            <option value="price-asc">Preis aufsteigend</option>
+            <option value="price-desc">Preis absteigend</option>
+          </select>
+          <button type="button" class="btn btn-secondary" id="katalog-list-btn" hidden>Merkliste (<span id="katalog-list-count">0</span>)</button>
         </div>
+        <form class="katalog-form" id="katalog-form" hidden novalidate>
+          <h3>Sammelanfrage</h3>
+          <p class="katalog-facts">Eine Anfrage ist keine Bestellung und reserviert nichts. Wir melden uns per E-Mail.</p>
+          <ul id="katalog-form-items"></ul>
+          <label>Name<input name="name" maxlength="80" required autocomplete="name"></label>
+          <label>E-Mail<input name="email" type="email" maxlength="160" required autocomplete="email"></label>
+          <label>Nachricht (optional)<textarea name="message" maxlength="1000" rows="3"></textarea></label>
+          <label class="katalog-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+          <label class="katalog-consent"><input name="consent" type="checkbox"> Ich stimme zu, dass meine Angaben zur Beantwortung gespeichert werden (<a href="datenschutz.html">Datenschutz</a>).</label>
+          <p class="katalog-status" id="katalog-form-status" role="status"></p>
+          <div class="katalog-links">
+            <button type="submit" class="btn btn-primary">Anfrage senden</button>
+            <button type="button" class="btn btn-secondary" id="katalog-form-cancel">Schließen</button>
+          </div>
+        </form>
         <p class="katalog-status" id="katalog-status" role="status">Lädt …</p>
         <div class="katalog-grid" id="katalog-grid"></div>
         <p class="katalog-more"><button type="button" class="btn btn-secondary" id="katalog-more" hidden>Mehr anzeigen</button></p>
